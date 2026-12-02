@@ -96,6 +96,7 @@ interface OttaiDriver : ManagedBluetoothSensorDriver, ManagedSensorMaintenanceDr
             sensorRemainingHours = runCatching { getSensorRemainingHours() }.getOrDefault(-1),
             sensorAgeHours = runCatching { getSensorAgeHours() }.getOrDefault(-1),
             vendorFirmware = runCatching { vendorFirmwareVersion }.getOrDefault(""),
+            factoryCoefficientCsv = factoryCoefficientCsv,
             vendorModel = runCatching { vendorModelName }.getOrDefault(""),
         )
     }
@@ -109,6 +110,7 @@ interface OttaiDriver : ManagedBluetoothSensorDriver, ManagedSensorMaintenanceDr
     fun getReadingIntervalMinutes(): Int
     override fun calibrateSensor(glucoseMgDl: Int): Boolean = false
 
+    val factoryCoefficientCsv: String
     val vendorFirmwareVersion: String
     val vendorModelName: String
 }

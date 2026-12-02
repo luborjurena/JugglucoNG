@@ -124,6 +124,7 @@ data class SensorInfo(
     val dexcomPairingCode: String = "",  // Dexcom G7: the 4-digit sensor code, blank = not stored
     /** Libre 2: last quality/error code reported by the sensor algorithm, 0 = none. */
     val sensorErrorCode: Int = 0,
+    val factoryCoefficientCsv: String = "",
 ) {
     /** Get the assigned color for this sensor */
     val color: Color get() = Color(assignedColorArgb)
@@ -494,6 +495,7 @@ class SensorViewModel : ViewModel() {
             sensorRemainingHours = snapshot.sensorRemainingHours,
             sensorAgeHours = snapshot.sensorAgeHours,
             vendorFirmware = snapshot.vendorFirmware,
+            factoryCoefficientCsv = snapshot.factoryCoefficientCsv,
             vendorHardware = snapshot.vendorHardware,
             vendorModel = snapshot.vendorModel,
             vendorBrand = snapshot.vendorBrand,

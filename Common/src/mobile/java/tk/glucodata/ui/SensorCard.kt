@@ -2841,6 +2841,16 @@ fun SensorCard(
                             }
                             DataRow(stringResource(R.string.firmware), firmwareText)
                         }
+                        if (sensor.factoryCoefficientCsv.isNotBlank()) {
+                            val coefficients = remember(sensor.factoryCoefficientCsv) {
+                                sensor.factoryCoefficientCsv.split(',').map { it.trim() }
+                            }
+                            coefficients.forEachIndexed { index, coefficient ->
+                                if (coefficient.toDoubleOrNull()?.isFinite() == true) {
+                                    DataRow("C$index", coefficient)
+                                }
+                            }
+                        }
                         if (sensor.dexcomPairingCode.isNotEmpty()) {
                             DataRow(stringResource(R.string.dexcom_pairing_code), sensor.dexcomPairingCode)
                         }

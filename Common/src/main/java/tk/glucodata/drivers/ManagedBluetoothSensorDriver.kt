@@ -109,6 +109,7 @@ data class ManagedSensorUiSnapshot(
     val catchingUp: Boolean = false,
     /** False for a cloud follower sharing a Bluetooth family (MQ via Glutec Cloud). */
     val readsOverBluetooth: Boolean = true,
+    val factoryCoefficientCsv: String = "",
 )
 
 /**

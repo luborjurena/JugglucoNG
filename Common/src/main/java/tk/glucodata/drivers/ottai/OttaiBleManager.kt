@@ -5476,6 +5476,7 @@ class OttaiBleManager(
     }
     override fun getReadingIntervalMinutes(): Int = OttaiConstants.DEFAULT_READING_INTERVAL_MINUTES
 
+    override val factoryCoefficientCsv: String get() = materials.coefficient
     override val vendorFirmwareVersion: String get() = materials.deviceVersion
     override val vendorModelName: String get() = OttaiConstants.DEFAULT_DISPLAY_NAME
     override fun isUiEnabled(): Boolean = !stop
